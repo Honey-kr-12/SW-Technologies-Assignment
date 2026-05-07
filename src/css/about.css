@@ -1,0 +1,253 @@
+.about-intro {
+  background:
+    radial-gradient(circle at 78% 20%, rgba(108, 99, 255, 0.08), transparent 28%),
+    #ffffff;
+}
+
+.about-grid {
+  align-items: center;
+  display: grid;
+  gap: 44px;
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.about-grid p {
+  margin-bottom: 16px;
+  max-width: 560px;
+}
+
+.about-image-wrap {
+  position: relative;
+}
+
+.about-image-wrap::before {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 24px;
+  content: '';
+  inset: 20px -16px -16px 20px;
+  opacity: 0.12;
+  position: absolute;
+}
+
+.about-image-wrap img {
+  border-radius: 24px;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.12);
+  height: 330px;
+  object-fit: cover;
+  position: relative;
+  transition: transform 0.4s ease;
+  width: 100%;
+}
+
+.about-image-wrap:hover img {
+  transform: scale(1.025);
+}
+
+.about-float-card {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 18px;
+  bottom: -18px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+  left: -16px;
+  padding: 17px;
+  position: absolute;
+  width: 160px;
+  backdrop-filter: blur(10px);
+}
+
+.about-float-card strong {
+  color: var(--primary);
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.about-float-card span {
+  color: var(--gray);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mission-section,
+.stats-section {
+  background:
+    radial-gradient(circle at 10% 35%, rgba(108, 99, 255, 0.08), transparent 28%),
+    linear-gradient(180deg, #f8fbff 0%, #eef2ff 100%);
+}
+
+.mission-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.info-card {
+  overflow: hidden;
+  padding: 28px;
+  position: relative;
+}
+
+.info-card span {
+  color: rgba(108, 99, 255, 0.16);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  position: absolute;
+  right: 28px;
+  top: 22px;
+}
+
+.info-card h2 {
+  color: var(--ink);
+  font-size: 22px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.info-card p {
+  position: relative;
+}
+
+.team-section {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(139, 92, 246, 0.08), transparent 25%),
+    #ffffff;
+}
+
+.team-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.team-card {
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.team-image {
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+
+.team-image img {
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+  width: 100%;
+}
+
+.team-card:hover img {
+  transform: scale(1.06);
+}
+
+.team-info {
+  padding: 20px;
+  text-align: left;
+}
+
+.team-info h3 {
+  color: var(--ink);
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+
+.team-info p {
+  color: var(--gray);
+  font-weight: 700;
+  margin: 4px 0 18px;
+}
+
+.team-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.team-socials a {
+  align-items: center;
+  background: #f1f5f9;
+  border-radius: 12px;
+  color: var(--dark);
+  display: flex;
+  height: 38px;
+  justify-content: center;
+  transition: 0.25s ease;
+  width: 38px;
+}
+
+.team-socials a:hover {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: var(--white);
+  transform: translateY(-4px);
+}
+
+.stats-grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+
+.stats-grid div {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)) padding-box,
+    linear-gradient(145deg, rgba(108, 99, 255, 0.4), rgba(255, 255, 255, 0.5)) border-box;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 26px 18px;
+  transition: transform 0.3s ease;
+}
+
+.stats-grid div:hover {
+  transform: translateY(-8px);
+}
+
+.stats-grid h3 {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(30px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1;
+}
+
+.stats-grid p {
+  color: #475569;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+@media (max-width: 992px) {
+  .about-grid,
+  .mission-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .team-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    gap: 38px;
+  }
+
+  .about-image-wrap img {
+    height: 250px;
+  }
+
+  .about-float-card {
+    left: 14px;
+    width: 170px;
+  }
+}
