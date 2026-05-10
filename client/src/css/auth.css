@@ -1,0 +1,91 @@
+.auth-page {
+  background:
+    radial-gradient(circle at 16% 20%, rgba(108, 99, 255, 0.1), transparent 28%),
+    linear-gradient(180deg, #ffffff 0%, #f4f7ff 100%);
+  margin-top: -76px;
+  min-height: 82vh;
+  padding: 130px 24px 70px;
+}
+
+.auth-card {
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(145deg, rgba(108, 99, 255, 0.38), rgba(255, 255, 255, 0.38), rgba(139, 92, 246, 0.28)) border-box;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+  margin: 0 auto;
+  max-width: 470px;
+  padding: 30px;
+  backdrop-filter: blur(4px);
+}
+
+.auth-card h1 {
+  color: var(--ink);
+  font-size: 32px;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-form .primary-btn {
+  width: 100%;
+}
+
+.auth-switch {
+  color: var(--gray);
+  margin-top: 18px;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.profile-card {
+  max-width: 640px;
+}
+
+.profile-list {
+  display: grid;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.profile-list div {
+  background: rgba(248, 250, 252, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.profile-list span {
+  color: var(--gray);
+  font-weight: 700;
+}
+
+.profile-list strong {
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .auth-card {
+    padding: 24px;
+  }
+
+  .profile-list div {
+    display: block;
+  }
+
+  .profile-list strong {
+    display: block;
+    margin-top: 4px;
+  }
+}
