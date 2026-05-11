@@ -2,10 +2,17 @@ import Quote from '../models/Quote.js';
 
 export const createQuote = async (req, res) => {
   try {
-    const { name, email, phone, service, budget, message } = req.body;
+    const { name, email, phone, serviceRequired, budget, message } = req.body;
     const normalizedEmail = email?.trim().toLowerCase();
 
-    if (!name?.trim() || !email?.trim() || !phone?.trim() || !service?.trim() || !budget?.trim() || !message?.trim()) {
+    if (
+      !name?.trim() ||
+      !email?.trim() ||
+      !phone?.trim() ||
+      !serviceRequired?.trim() ||
+      !budget?.trim() ||
+      !message?.trim()
+    ) {
       return res.status(400).json({ message: 'All quote fields are required' });
     }
 
@@ -13,7 +20,7 @@ export const createQuote = async (req, res) => {
       return res.status(400).json({ message: 'Enter a valid email address' });
     }
 
-    const quote = await Quote.create({ name, email: normalizedEmail, phone, service, budget, message });
+    const quote = await Quote.create({ name, email: normalizedEmail, phone, serviceRequired, budget, message });
 
     res.status(201).json({
       message: 'Quote request submitted successfully',

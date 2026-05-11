@@ -6,6 +6,7 @@ const formatDate = (date) => new Date(date).toLocaleDateString();
 function Admin() {
   const [contacts, setContacts] = useState([]);
   const [users, setUsers] = useState([]);
+  const [newsletters, setNewsletters] = useState([]);
   const [quotes, setQuotes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -15,13 +16,15 @@ function Admin() {
     setError('');
 
     try {
-      const [contactsData, usersData, quotesData] = await Promise.all([
+      const [contactsData, usersData, newslettersData, quotesData] = await Promise.all([
         apiRequest('/admin/contacts'),
         apiRequest('/admin/users'),
+        apiRequest('/admin/newsletters'),
         apiRequest('/admin/quotes')
       ]);
       setContacts(contactsData.contacts);
       setUsers(usersData.users);
+      setNewsletters(newslettersData.newsletters);
       setQuotes(quotesData.quotes);
     } catch (err) {
       setError(err.message);
@@ -59,6 +62,7 @@ function Admin() {
             <div className="stats-grid">
               <div><span>Contacts</span><strong>{contacts.length}</strong></div>
               <div><span>Users</span><strong>{users.length}</strong></div>
+              <div><span>Newsletter</span><strong>{newsletters.length}</strong></div>
               <div><span>Quotes</span><strong>{quotes.length}</strong></div>
             </div>
 
@@ -72,6 +76,7 @@ function Admin() {
                       <th>Email</th>
                       <th>Phone</th>
                       <th>Subject</th>
+                      <th>Message</th>
                       <th>Date</th>
                       <th>Action</th>
                     </tr>
@@ -83,6 +88,7 @@ function Admin() {
                         <td>{contact.email}</td>
                         <td>{contact.phone}</td>
                         <td>{contact.subject}</td>
+                        <td>{contact.message}</td>
                         <td>{formatDate(contact.createdAt)}</td>
                         <td>
                           <button className="danger-btn" type="button" onClick={() => deleteContact(contact._id)}>
@@ -123,6 +129,28 @@ function Admin() {
             </div>
 
             <div className="admin-section">
+              <h2>Newsletter Subscriptions</h2>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Email</th>
+                      <th>Subscribed</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {newsletters.map((newsletter) => (
+                      <tr key={newsletter._id}>
+                        <td>{newsletter.email}</td>
+                        <td>{formatDate(newsletter.subscribedAt)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="admin-section">
               <h2>Quote Requests</h2>
               <div className="table-wrap">
                 <table>
@@ -131,8 +159,9 @@ function Admin() {
                       <th>Name</th>
                       <th>Email</th>
                       <th>Phone</th>
-                      <th>Service</th>
+                      <th>Service Required</th>
                       <th>Budget</th>
+                      <th>Message</th>
                       <th>Date</th>
                     </tr>
                   </thead>
@@ -142,8 +171,9 @@ function Admin() {
                         <td>{quote.name}</td>
                         <td>{quote.email}</td>
                         <td>{quote.phone}</td>
-                        <td>{quote.service}</td>
+                        <td>{quote.serviceRequired}</td>
                         <td>{quote.budget}</td>
+                        <td>{quote.message}</td>
                         <td>{formatDate(quote.createdAt)}</td>
                       </tr>
                     ))}

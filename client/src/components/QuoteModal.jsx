@@ -6,7 +6,7 @@ const initialForm = {
   name: '',
   email: '',
   phone: '',
-  service: '',
+  serviceRequired: '',
   budget: '',
   message: ''
 };
@@ -68,7 +68,7 @@ function QuoteModal({ open, onClose }) {
             <label>Phone</label>
           </div>
           <div className="form-group">
-            <select name="service" value={formData.service} onChange={handleChange}>
+            <select name="serviceRequired" value={formData.serviceRequired} onChange={handleChange}>
               <option value="">Service Required</option>
               <option>Website Design</option>
               <option>Web Development</option>

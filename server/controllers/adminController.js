@@ -1,4 +1,5 @@
 import Contact from '../models/Contact.js';
+import Newsletter from '../models/Newsletter.js';
 import Quote from '../models/Quote.js';
 import User from '../models/User.js';
 
@@ -32,6 +33,15 @@ export const getUsers = async (req, res) => {
     res.json({ users });
   } catch (error) {
     res.status(500).json({ message: 'Unable to load users' });
+  }
+};
+
+export const getNewsletters = async (req, res) => {
+  try {
+    const newsletters = await Newsletter.find().sort({ subscribedAt: -1 });
+    res.json({ newsletters });
+  } catch (error) {
+    res.status(500).json({ message: 'Unable to load newsletter subscriptions' });
   }
 };
 

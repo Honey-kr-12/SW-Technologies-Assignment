@@ -1,5 +1,7 @@
 import mongoose from 'mongoose';
 
+const emailRegex = /^\S+@\S+\.\S+$/;
+
 const newsletterSchema = new mongoose.Schema(
   {
     email: {
@@ -7,12 +9,20 @@ const newsletterSchema = new mongoose.Schema(
       required: true,
       unique: true,
       lowercase: true,
-      trim: true
+      trim: true,
+      match: [emailRegex, 'Enter a valid email address']
     }
   },
-  { timestamps: true }
+  {
+    timestamps: {
+      createdAt: 'subscribedAt',
+      updatedAt: false
+    },
+    versionKey: false,
+    collection: 'newsletters'
+  }
 );
 
-const Newsletter = mongoose.model('Newsletter', newsletterSchema);
+const Newsletter = mongoose.model('Newsletter', newsletterSchema, 'newsletters');
 
 export default Newsletter;
